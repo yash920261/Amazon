@@ -1,0 +1,434 @@
+.amazon-header {
+  background-color: rgb(19, 25, 33);
+  color: white;
+
+  padding-left: 15px;
+  padding-right: 15px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+
+  height: 60px;
+  z-index: 100;
+}
+
+.amazon-header-left-section {
+  width: 180px;
+
+  display: flex;
+  align-items: center;
+
+  flex-shrink: 0;
+}
+
+.header-link {
+  display: inline-block;
+
+  padding: 6px;
+
+  border-radius: 2px;
+
+  cursor: pointer;
+
+  text-decoration: none;
+
+  border: 1px solid transparent;
+}
+
+.header-link:hover {
+  border: 1px solid white;
+}
+
+
+/* =========================
+   LOGO
+========================= */
+
+.amazon-logo {
+  width: 100px;
+  margin-top: 5px;
+}
+
+.amazon-mobile-logo {
+  display: none;
+}
+
+
+/* =========================
+   SEARCH SECTION
+========================= */
+
+.amazon-header-middle-section {
+  flex: 1;
+
+  position: relative;
+
+  max-width: 850px;
+
+  margin-left: 10px;
+  margin-right: 10px;
+
+  display: flex;
+
+  min-width: 0;
+}
+
+.search-bar {
+  flex: 1;
+
+  width: 0;
+
+  font-size: 16px;
+
+  height: 38px;
+
+  padding-left: 15px;
+
+  border: none;
+
+  border-top-left-radius: 4px;
+  border-bottom-left-radius: 4px;
+
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+.search-button {
+  background-color: rgb(254, 189, 105);
+
+  border: none;
+
+  width: 45px;
+  height: 38px;
+
+  border-top-right-radius: 4px;
+  border-bottom-right-radius: 4px;
+
+  flex-shrink: 0;
+
+  cursor: pointer;
+}
+
+.search-icon {
+  height: 22px;
+
+  margin-left: 2px;
+  margin-top: 3px;
+}
+
+
+/* =========================
+   SEARCH SUGGESTIONS
+========================= */
+
+.search-suggestions {
+  position: absolute;
+
+  top: calc(100% + 2px);
+  left: 0;
+
+  width: calc(100% - 45px);
+
+  max-height: 350px;
+
+  overflow-y: auto;
+
+  background-color: white;
+
+  z-index: 1000;
+
+  border-radius: 4px;
+
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+
+  opacity: 0;
+
+  transform: translateY(-5px);
+
+  visibility: hidden;
+
+  pointer-events: none;
+
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s ease,
+    visibility 0s linear 0.3s;
+}
+
+.show-suggestions {
+  opacity: 1;
+
+  transform: translateY(0);
+
+  visibility: visible;
+
+  pointer-events: auto;
+
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s ease,
+    visibility 0s;
+}
+
+.hide-suggestions {
+  opacity: 0;
+
+  transform: translateY(-5px);
+
+  visibility: hidden;
+
+  pointer-events: none;
+}
+
+.search-suggestion {
+  display: flex;
+
+  align-items: center;
+
+  gap: 12px;
+
+  padding: 10px 12px;
+
+  cursor: pointer;
+
+  color: #111;
+
+  background-color: white;
+
+  border-bottom: 1px solid #eee;
+}
+
+.search-suggestion:last-child {
+  border-bottom: none;
+}
+
+.search-suggestion:hover {
+  background-color: #f3f3f3;
+}
+
+.suggestion-image {
+  width: 45px;
+  height: 45px;
+
+  object-fit: contain;
+
+  flex-shrink: 0;
+}
+
+.search-suggestion span {
+  font-size: 15px;
+
+  line-height: 20px;
+
+  overflow: hidden;
+
+  text-overflow: ellipsis;
+
+  white-space: nowrap;
+}
+
+
+/* =========================
+   RIGHT SECTION
+========================= */
+
+.amazon-header-right-section {
+  display: flex;
+
+  align-items: center;
+
+  justify-content: flex-end;
+
+  gap: 10px;
+
+  flex-shrink: 0;
+
+  min-width: max-content;
+}
+
+
+/* =========================
+   LOGIN / ACCOUNT
+========================= */
+
+.account-section {
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: flex-start;
+
+  padding: 6px;
+
+  min-width: 100px;
+}
+
+.logout-button {
+  background: none;
+
+  border: none;
+
+  color: white;
+
+  font-size: 15px;
+
+  font-weight: 700;
+
+  padding: 0;
+
+  cursor: pointer;
+
+  text-align: left;
+}
+
+.logout-button:hover {
+  text-decoration: underline;
+}
+
+
+/* =========================
+   RETURNS + CART
+========================= */
+
+.returner {
+  display: flex;
+
+  align-items: center;
+
+  gap: 5px;
+}
+
+.orders-link {
+  color: white;
+}
+
+.returns-text {
+  display: block;
+
+  font-size: 13px;
+
+  white-space: nowrap;
+}
+
+.orders-text {
+  display: block;
+
+  font-size: 15px;
+
+  font-weight: 700;
+
+  white-space: nowrap;
+}
+
+
+/* =========================
+   CART
+========================= */
+
+.cart-link {
+  color: white;
+
+  display: flex;
+
+  align-items: center;
+
+  position: relative;
+}
+
+.cart-icon {
+  width: 50px;
+}
+
+.cart-text {
+  margin-top: 12px;
+
+  font-size: 15px;
+
+  font-weight: 700;
+}
+
+.cart-quantity {
+  color: rgb(240, 136, 4);
+
+  font-size: 16px;
+
+  font-weight: 700;
+
+  position: absolute;
+
+  top: 10px;
+  left: 22px;
+
+  width: 26px;
+
+  text-align: center;
+}
+
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 800px) {
+
+  .amazon-header-left-section {
+    width: unset;
+  }
+
+  .amazon-header-right-section {
+    gap: 0;
+  }
+
+  .account-section {
+    min-width: unset;
+  }
+
+  .cart-text {
+    display: none;
+  }
+
+}
+
+@media (max-width: 575px) {
+
+  .amazon-logo {
+    display: none;
+  }
+
+  .amazon-mobile-logo {
+    display: block;
+
+    height: 35px;
+
+    margin-top: 5px;
+  }
+
+  .amazon-header {
+    padding-left: 5px;
+    padding-right: 5px;
+  }
+
+  .amazon-header-middle-section {
+    margin-left: 5px;
+    margin-right: 5px;
+  }
+
+  .returner {
+    gap: 0;
+  }
+
+  .orders-link {
+    display: none;
+  }
+
+  .account-section {
+    display: none;
+  }
+
+}
