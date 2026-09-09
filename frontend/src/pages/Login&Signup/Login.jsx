@@ -5,6 +5,7 @@ import { Link, useNavigate } from "react-router";
 import { useAuth } from "../../context/AuthContext";
 
 import "./Auth.css";
+import API_URL from "../../utils/apiUrl";
 
 function Login() {
   const { login } = useAuth();
@@ -28,7 +29,7 @@ function Login() {
 
     try {
       const response = await fetch(
-        "http://localhost:5600/api/auth/login",
+        `${API_URL}/api/auth/login`,
         {
           method: "POST",
 
@@ -63,7 +64,7 @@ function Login() {
   return (
     <div className="auth-page">
       <Link to="/" className="auth-logo">
-        <img src="/images/amazon-logo.png" alt="Amazon" />
+        <img src={`${API_URL}/images/amazon-logo.png`} alt="Amazon" />
       </Link>
 
       <div className="auth-container">

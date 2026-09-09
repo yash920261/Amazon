@@ -1,13 +1,14 @@
 import { useNavigate } from "react-router";
 import { useEffect, useState } from "react";
 import apiHelper from "../../utils/api";
+import API_URL from "../../utils/apiUrl";
 
 function PaymentSummary({ cartItems, fetchCartItems }) {
   let navigate = useNavigate();
   let [paymentSummary, setPaymentSummary] = useState([]);
 
   useEffect(() => {
-    fetch("/api/payment-summary", {
+    fetch(`${API_URL}/api/payment-summary`, {
       headers: apiHelper(),
     })
       .then((res) => res.json())
@@ -17,7 +18,7 @@ function PaymentSummary({ cartItems, fetchCartItems }) {
   }, [cartItems]);
 
   function handleOrder() {
-    fetch("/api/orders", {
+    fetch(`${API_URL}/api/orders`, {
       method: "POST",
       headers: apiHelper()
     }).then(() => {

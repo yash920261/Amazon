@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import ProductGrid from "./ProductGrid";
 import { useSearchParams } from "react-router";
 import apiHelper from "../../utils/api";
+import API_URL from "../../utils/apiUrl";
 
 function HomePage({cartItems, fetchCartItems}) {
   let [products, setProducts] = useState([]);
@@ -12,13 +13,13 @@ function HomePage({cartItems, fetchCartItems}) {
   useEffect(()=>{
     function fetchProducts(){
       if(search){
-        fetch(`/api/products?search=${search}`, {
+        fetch(`${API_URL}/api/products?search=${search}`, {
           headers: apiHelper()
         })
         .then(res => res.json())
         .then(res=> setProducts(res));
       }else{
-        fetch("/api/products",{
+        fetch(`${API_URL}/api/products`,{
           headers: apiHelper()
         })
         .then(res => res.json())

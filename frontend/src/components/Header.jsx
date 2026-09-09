@@ -3,6 +3,7 @@ import "./Header.css";
 import { useState } from "react";
 import { useEffect } from "react";
 import { useAuth } from "../context/AuthContext";
+import API_URL from "../utils/apiUrl";
 function Header({ cartItems }) {
   let [search, setSearch] = useState("");
   let [suggestions, setSuggestions] = useState([]);
@@ -16,7 +17,7 @@ function Header({ cartItems }) {
       return;
     }
     const timeoutId = setTimeout(() => {
-      fetch(`http://localhost:5600/api/products/?search=${search}&limit=5`)
+      fetch(`${API_URL}/api/products/?search=${search}&limit=5`)
         .then((res) => res.json())
         .then((data) => {
           setSuggestions(data);
@@ -44,10 +45,10 @@ function Header({ cartItems }) {
     <div className="amazon-header">
       <div className="amazon-header-left-section">
         <Link to="/" className="header-link">
-          <img className="amazon-logo" src="/images/amazon-logo-white.png" />
+          <img className="amazon-logo" src={`${API_URL}/images/amazon-logo-white.png`} />
           <img
             className="amazon-mobile-logo"
-            src="/images/amazon-mobile-logo-white.png"
+            src={`${API_URL}/images/amazon-mobile-logo-white.png`}
           />
         </Link>
       </div>
@@ -81,7 +82,7 @@ function Header({ cartItems }) {
                 navigate(`/?search=${encodeURIComponent(product.name)}`);
               }}
             >
-              <img className="suggestion-image" src={product.image} />
+              <img className="suggestion-image" src={`${API_URL}/${product.image}`} />
 
               <span>{product.name}</span>
             </div>
@@ -89,7 +90,7 @@ function Header({ cartItems }) {
         </div>
 
         <button className="search-button" onClick={handleSearch}>
-          <img className="search-icon" src="/images/icons/search-icon.png" />
+          <img className="search-icon" src={`${API_URL}/images/icons/search-icon.png`} />
         </button>
       </div>
 
@@ -119,7 +120,7 @@ function Header({ cartItems }) {
           </Link>
 
           <Link className="cart-link header-link" to="/checkout">
-            <img className="cart-icon" src="/images/icons/cart-icon.png" />
+            <img className="cart-icon" src={`${API_URL}/images/icons/cart-icon.png`} />
             <div className="cart-quantity">{calcCartquantity()}</div>
             <div className="cart-text">Cart</div>
           </Link>

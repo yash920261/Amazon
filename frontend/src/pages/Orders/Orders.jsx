@@ -4,12 +4,13 @@ import Header from "../../components/Header";
 import "./Orders.css";
 import { Link } from "react-router";
 import apiHelper from "../../utils/api";
+import API_URL from "../../utils/apiUrl";
 
 function Orders({ cartItems, fetchCartItems }) {
   let [orders, setOrders] = useState([]);
 
   useEffect(() => {
-    fetch("/api/orders?expand=products", {
+    fetch(`${API_URL}/api/orders?expand=products`, {
       headers: apiHelper(),
     })
       .then((res) => res.json())
@@ -53,7 +54,7 @@ function Orders({ cartItems, fetchCartItems }) {
                     let { product } = orderedItems;
 
                     function buyAgain() {
-                      fetch("/api/cart-items", {
+                      fetch(`${API_URL}/api/cart-items`, {
                         method: "POST",
                         headers: apiHelper(),
                         body: JSON.stringify({
@@ -67,7 +68,7 @@ function Orders({ cartItems, fetchCartItems }) {
                     return (
                       <Fragment key={orderedItems.productId}>
                         <div className="order-product-image-container">
-                          <img src={product.image} />
+                          <img src={`${API_URL}/${product.image}`} />
                         </div>
 
                         <div className="product-details">
@@ -87,7 +88,7 @@ function Orders({ cartItems, fetchCartItems }) {
                           >
                             <img
                               className="buy-again-icon"
-                              src="images/icons/buy-again.png"
+                              src={`${API_URL}images/icons/buy-again.png`}
                             />
                             <span className="buy-again-message">
                               Buy it again

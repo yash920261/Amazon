@@ -1,5 +1,6 @@
 import dayjs from "dayjs";
 import apiHelper from "../../utils/api";
+import API_URL from "../../utils/apiUrl";
 
 function DeliveryOptions({deliveryOptions, product, cartItem, fetchCartItems}) {
   return (
@@ -8,7 +9,7 @@ function DeliveryOptions({deliveryOptions, product, cartItem, fetchCartItems}) {
 
       {deliveryOptions.map((deliveryOption) => {
         function updateDeliveryOption(){
-          fetch(`/api/cart-items/${cartItem.productId}`,{
+          fetch(`${API_URL}/api/cart-items/${cartItem.productId}`,{
             method:'PUT',
             headers: apiHelper(),
             body: JSON.stringify({

@@ -2,6 +2,7 @@ import { useRef, useState } from "react";
 import apiHelper from "../../utils/api";
 import { useAuth } from "../../context/AuthContext";
 import { useNavigate } from "react-router";
+import API_URL from "../../utils/apiUrl";
 
 function Product({ product, fetchCartItems }) {
   let [quantity, setQuantity] = useState(1);
@@ -28,7 +29,7 @@ function Product({ product, fetchCartItems }) {
       navigate('/login');
       return;
     }
-    fetch('/api/cart-items',{
+    fetch(`${API_URL}/api/cart-items`,{
       method: "POST",
       headers: apiHelper(),
       body: JSON.stringify({
@@ -45,7 +46,7 @@ function Product({ product, fetchCartItems }) {
   return (
     <div className="product-container">
       <div className="product-image-container">
-        <img className="product-image" src={product.image} />
+        <img className="product-image" src={`${API_URL}/${product.image}`} />
       </div>
 
       <div className="product-name limit-text-to-2-lines">{product.name}</div>
@@ -53,7 +54,7 @@ function Product({ product, fetchCartItems }) {
       <div className="product-rating-container">
         <img
           className="product-rating-stars"
-          src={`images/ratings/rating-${product.rating.stars * 10}.png`}
+          src={`${API_URL}/images/ratings/rating-${product.rating.stars * 10}.png`}
         />
         <div className="product-rating-count link-primary">
           {product.rating.count}
@@ -82,7 +83,7 @@ function Product({ product, fetchCartItems }) {
       <div className="product-spacer"></div>
 
       <div className={`added-to-cart ${isAdded ? 'visible' : ''}`}>
-        <img src="images/icons/checkmark.png" />
+        <img src={`${API_URL}/images/icons/checkmark.png`} />
         Added
       </div>
 

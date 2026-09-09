@@ -1,11 +1,12 @@
 import { useState, useEffect } from "react";
 import CartItem from "./CartItem";
 import apiHelper from "../../utils/api";
+import API_URL from "../../utils/apiUrl";
 function OrderSummary({ cartItems, fetchCartItems }) {
   let [deliveryOptions, setDeliveryOptions] = useState([]);
 
   useEffect(() => {
-    fetch("/api/delivery-options?expand=estimatedDeliveryTime", {
+    fetch(`${API_URL}/api/delivery-options?expand=estimatedDeliveryTime`, {
       headers: apiHelper(),
     })
       .then((res) => res.json())

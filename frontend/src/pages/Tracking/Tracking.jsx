@@ -4,6 +4,7 @@ import "./Tracking.css";
 import { useEffect, useState } from "react";
 import dayjs from "dayjs";
 import apiHelper from "../../utils/api";
+import API_URL from "../../utils/apiUrl";
 function Tracking({ cartItems }) {
   const params = useParams();
   const { orderId, productId } = params;
@@ -11,7 +12,7 @@ function Tracking({ cartItems }) {
   let [order, setOrder] = useState(null);
 
   useEffect(() => {
-    fetch(`/api/orders/${orderId}?expand=products`, {
+    fetch(`${API_URL}/api/orders/${orderId}?expand=products`, {
       headers: apiHelper(),
     })
       .then((res) => res.json())
@@ -68,7 +69,7 @@ function Tracking({ cartItems }) {
             Quantity: {matchingProduct.quantity}
           </div>
 
-          <img className="product-image" src={`/${product.image}`} />
+          <img className="product-image" src={`${API_URL}/${product.image}`} />
 
           <div className="progress-labels-container">
             <div

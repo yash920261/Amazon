@@ -3,6 +3,7 @@ import { useState } from "react";
 import { Link, useNavigate } from "react-router";
 
 import "./Auth.css";
+import API_URL from "../../utils/apiUrl";
 
 function Signup() {
   const [name, setName] = useState("");
@@ -26,7 +27,7 @@ function Signup() {
 
     try {
       const response = await fetch(
-        "http://localhost:5600/api/auth/signup",
+        `${API_URL}/api/auth/signup`,
         {
           method: "POST",
 
@@ -60,7 +61,7 @@ function Signup() {
   return (
     <div className="auth-page">
       <Link to="/" className="auth-logo">
-        <img src="/images/amazon-logo.png" alt="Amazon" />
+        <img src={`${API_URL}/images/amazon-logo.png`} alt="Amazon" />
       </Link>
 
       <div className="auth-container">

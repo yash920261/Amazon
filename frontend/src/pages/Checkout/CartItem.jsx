@@ -2,6 +2,7 @@ import { useState } from "react";
 import DeliveryOptions from "./DeliveryOptions";
 import dayjs from "dayjs";
 import apiHelper from "../../utils/api";
+import API_URL from "../../utils/apiUrl";
 
 function CartItem({ cartItem, fetchCartItems, deliveryOptions }) {
   const { product } = cartItem;
@@ -12,7 +13,7 @@ function CartItem({ cartItem, fetchCartItems, deliveryOptions }) {
   });
 
   function deleteCartItem() {
-    fetch(`/api/cart-items/${product.id}`, {
+    fetch(`${API_URL}/api/cart-items/${product.id}`, {
       method: "DELETE",
       headers: apiHelper(),
       body: JSON.stringify({
@@ -24,7 +25,7 @@ function CartItem({ cartItem, fetchCartItems, deliveryOptions }) {
   }
 
   function updateQuantity(){
-    fetch(`/api/cart-items/${product.id}`,{
+    fetch(`${API_URL}/api/cart-items/${product.id}`,{
       method:"PUT",
       headers:apiHelper(),
       body: JSON.stringify({
@@ -58,7 +59,7 @@ function CartItem({ cartItem, fetchCartItems, deliveryOptions }) {
       </div>
 
       <div className="cart-item-details-grid">
-        <img className="cart-product-image" src={product.image} />
+        <img className="cart-product-image" src={`${API_URL}/${product.image}`} />
 
         <div className="cart-item-details">
           <div className="product-name">{product.name}</div>

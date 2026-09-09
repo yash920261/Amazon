@@ -11,12 +11,13 @@ import Login from "./pages/Login&Signup/Login";
 import apiHelper from "./utils/api";
 import ProtectedRoute from "./components/ProtectedRoute";
 import { useAuth } from "./context/AuthContext";
+import API_URL from "./utils/apiUrl";
 
 function App() {
   let [cartItems, setCartItems] = useState([]);
   const { user } = useAuth();
   function fetchCartItems() {
-    fetch("/api/cart-items?expand=product", {
+    fetch(`${API_URL}/api/cart-items?expand=product`, {
       headers: apiHelper(),
     })
       .then((res) => {
