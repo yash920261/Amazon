@@ -1,4 +1,4 @@
-import Products from "../models/product.js";
+import Products from "../models/Product.js";
 
 export async function getAllProducts(){
   const result = await Products.find({}).lean();

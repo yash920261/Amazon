@@ -1,7 +1,6 @@
 import express from 'express';
 import auth from '../middleware/authMiddleware.js';
 import { deleteCartItem, getCartByUserId, getCartItemByProductId, insertCartItem, updateCartItem } from '../controllers/cartController.js';
-import Products from '../models/product.js';
 import { getProductById } from '../controllers/productController.js';
 const router = express.Router();
 
