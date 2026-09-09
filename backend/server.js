@@ -13,7 +13,10 @@ import dotenv from 'dotenv';
 dotenv.config();
 const app = express();
 
-app.use(cors());
+app.use(cors({
+  origin: process.env.FRONTEND_URL,
+  credentials: true,
+}));
 app.use(express.json());
 app.use(
   "/images",
@@ -30,7 +33,8 @@ app.use('/api/auth', authRoutes);
 
 async function startServers(){
   await connectDB();
-  app.listen(5600, ()=>{
+  const PORT = process.env.PORT || 5600;
+  app.listen(PORT, ()=>{
     console.log("Server running on port 5600");
   })
 }
