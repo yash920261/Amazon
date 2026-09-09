@@ -9,7 +9,9 @@ import ordersRoutes from './routes/orders.js'
 import paymentSummaryRoutes from './routes/paymentSummary.js';
 import resetRoutes from './routes/reset.js'
 import authRoutes from './routes/auth.js'
-
+import connectDB from './config/db.js';
+import dotenv from 'dotenv';
+dotenv.config();
 const app = express();
 
 const __filename = fileURLToPath(import.meta.url);
@@ -32,6 +34,12 @@ app.use('/api/reset', resetRoutes);
 
 app.use('/api/auth', authRoutes);
 
-app.listen(5600, ()=>{
-  console.log("Server running on port 5600");
-})
+async function startServers(){
+  await connectDB();
+  app.listen(5600, ()=>{
+    console.log("Server running on port 5600");
+  })
+}
+
+startServers();
+

@@ -1,15 +1,14 @@
 import express from 'express';
-import cart from '../data/cart.js';
 import products from '../data/products.js';
 import auth from '../middleware/authMiddleware.js';
+import { deleteCartItem, getCartByUserId, getCartItemByProductId, insertCartItem, updateCartItem } from '../controllers/cartController.js';
 const router = express.Router();
 
-router.get('/', auth ,(req, res)=>{
+router.get('/', auth , async (req, res)=>{
   const isProductIncluded = req.query.expand;
   const userId = req.userId;
-  let userCart = cart.filter((item)=>{
-    return item.userId === userId;
-  })
+  let userCart = await getCartByUserId(userId);
+  
   const result = userCart.map((cartItem)=>{
     const item = {...cartItem};
     if(isProductIncluded){
@@ -24,40 +23,47 @@ router.get('/', auth ,(req, res)=>{
   res.status(200).json(result);
 });
 
-router.post('/', auth, (req, res)=>{
-  const {productId, quantity} = req.body;
+router.post('/', auth, async (req, res) => {
+  const { productId, quantity } = req.body;
+
   const userId = req.userId;
-  
-  const newitem = {
-    userId,
-    productId,
-    quantity : Number(quantity), 
-    deliveryOptionId : "1"
+  const parsedQuantity = Number(quantity);
+
+  if (!Number.isFinite(parsedQuantity) || parsedQuantity < 1) {
+    return res.status(400).json({
+      message: "Invalid quantity"
+    });
   }
 
-  cart.unshift(newitem);
+  const existingItem = await getCartItemByProductId(userId, productId);
 
-  res.status(200).json({
+  if (existingItem) {
+    const updatedItem = await updateCartItem(
+      userId,
+      productId,
+      existingItem.quantity + parsedQuantity
+    );
+
+    return res.status(200).json(updatedItem);
+  }
+
+  const newItem = {
     userId,
     productId,
-    quantity : Number(quantity), 
-    deliveryOptionId : "1"
-  })
-})
+    quantity: parsedQuantity,
+    deliveryOptionId: "1"
+  };
 
-router.put('/:productId', auth, (req, res)=>{
+  const result = await insertCartItem(newItem);
+
+  res.status(201).json(result);
+});
+
+router.put('/:productId', auth, async (req, res)=>{
   const {productId} = req.params;
   const {quantity, deliveryOptionId} = req.body;
   const userId = req.userId;
-  const product = cart.find((item)=>{
-    return item.userId === userId && item.productId === productId;
-  })
-  if(quantity && product.quantity != quantity){
-    product.quantity = quantity;
-  }
-  if(deliveryOptionId && product.deliveryOptionId != deliveryOptionId){
-    product.deliveryOptionId = deliveryOptionId;
-  }
+  const product = await updateCartItem(userId, productId, quantity, deliveryOptionId);
   
   res.status(200).json({
     productId,
@@ -66,14 +72,10 @@ router.put('/:productId', auth, (req, res)=>{
   })
 })
 
-router.delete('/:productId', auth, (req, res)=>{
+router.delete('/:productId', auth, async (req, res)=>{
   const {productId} = req.params;
   const userId = req.userId;
-  const index = cart.findIndex((item)=>{
-    return item.userId === userId && item.productId === productId;
-  })
-
-  cart.splice(index, 1);
+  const index = await deleteCartItem(userId, productId);
 
   res.status(204).send();
 })

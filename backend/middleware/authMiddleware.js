@@ -1,6 +1,5 @@
-import sessions from "../data/sessions.js";
-
-function auth(req, res, next){
+import { getSessionByToken } from "../controllers/sessionController.js";
+async function auth(req, res, next){
   const authorization = req.headers.authorization;
 
   if(!authorization){
@@ -11,9 +10,7 @@ function auth(req, res, next){
 
   const token = authorization.replace('Bearer ', '');
 
-  const session = sessions.find((session)=>{
-    return session.token === token;
-  })
+  const session = await getSessionByToken(token);
 
   if(!session){
     return res.status(401).json({
@@ -22,7 +19,7 @@ function auth(req, res, next){
   }
 
   req.userId = session.userId;
-
+  req.token = token;
   next();
 
 }

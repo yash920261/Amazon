@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useContext } from "react";
 import { createContext } from "react";
+import apiHelper from "../utils/api.js";
 
 const authContext = createContext();
 
@@ -19,8 +20,13 @@ export function AuthProvider({ children }){
   }
 
   function logout(){
-    localStorage.removeItem('user');
-    localStorage.removeItem('token');
+    fetch('/api/auth/logout',{
+      method:'POST',
+      headers: apiHelper()
+    }).then(()=>{
+      localStorage.removeItem('user');
+      localStorage.removeItem('token');
+    })
 
     setUser(null);
 
