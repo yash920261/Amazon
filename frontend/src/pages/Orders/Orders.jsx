@@ -88,7 +88,7 @@ function Orders({ cartItems, fetchCartItems }) {
                           >
                             <img
                               className="buy-again-icon"
-                              src={`${API_URL}images/icons/buy-again.png`}
+                              src={`${API_URL}/images/icons/buy-again.png`}
                             />
                             <span className="buy-again-message">
                               Buy it again
