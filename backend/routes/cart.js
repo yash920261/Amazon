@@ -1,6 +1,8 @@
 import express from 'express';
 import auth from '../middleware/authMiddleware.js';
 import { deleteCartItem, getCartByUserId, getCartItemByProductId, insertCartItem, updateCartItem } from '../controllers/cartController.js';
+import Products from '../models/product.js';
+import { getProductById } from '../controllers/productController.js';
 const router = express.Router();
 
 router.get('/', auth , async (req, res)=>{
@@ -8,17 +10,16 @@ router.get('/', auth , async (req, res)=>{
   const userId = req.userId;
   let userCart = await getCartByUserId(userId);
   
-  const result = userCart.map((cartItem)=>{
+  const result = await Promise.all(userCart.map(async (cartItem)=>{
     const item = {...cartItem};
     if(isProductIncluded){
       const {productId} = item;
-      item.product =products.find((product)=>{
-        return product.id === productId;  
-      })
+      const productem =  await getProductById(productId);
+      item.product = productem;
     }
 
     return item;
-  });
+  }));
   res.status(200).json(result);
 });
 
