@@ -37,10 +37,11 @@ function App() {
   useEffect(() => {
     if (user) {
       fetchCartItems();
-    } else {
+    }else{
       setCartItems([]);
     }
   }, [user]);
+
   return (
     <Routes>
       <Route

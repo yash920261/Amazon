@@ -1,4 +1,5 @@
-import { getSessionByToken } from "../controllers/sessionController.js";
+import jwt from 'jsonwebtoken';
+
 async function auth(req, res, next){
   const authorization = req.headers.authorization;
 
@@ -10,15 +11,12 @@ async function auth(req, res, next){
 
   const token = authorization.replace('Bearer ', '');
 
-  const session = await getSessionByToken(token);
+  const decoded = jwt.verify(
+    token,
+    process.env.JWT_SECRET
+  );
 
-  if(!session){
-    return res.status(401).json({
-      message: "Invalid session"
-    });
-  }
-
-  req.userId = session.userId;
+  req.userId = decoded.userId;
   req.token = token;
   next();
 

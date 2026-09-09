@@ -1,10 +1,8 @@
+import bcrypt from 'bcrypt';
+import jwt from 'jsonwebtoken';
 import express from "express";
 import { getUserByEmail, insertUser } from "../controllers/userController.js";
-import {
-  deleteSessionByToken,
-  insertSession,
-} from "../controllers/sessionController.js";
-import auth from "../middleware/authMiddleware.js";
+
 
 const router = express.Router();
 
@@ -19,11 +17,13 @@ router.post("/signup", async (req, res) => {
     });
   }
 
+  const hashedPass = await bcrypt.hash(pass, 10);
+
   const newUser = {
     id: crypto.randomUUID(),
     name,
     email,
-    pass,
+    pass: hashedPass,
   };
 
   await insertUser(newUser);
@@ -37,18 +37,24 @@ router.post("/login", async (req, res) => {
   const { email, pass } = req.body;
   const user = await getUserByEmail(email);
 
-  if (!user || user.pass !== pass) {
+  const isPassCorrect = await bcrypt.compare(pass, user.pass);
+
+  if (!user || !isPassCorrect) {
     return res.status(401).json({
       message: "Invalid email or password",
     });
   }
 
-  const token = crypto.randomUUID();
-
-  await insertSession({
-    token,
-    userId: user._id,
-  });
+  const token = jwt.sign(
+    {
+      userId : user._id,
+      email : user.email
+    },
+    process.env.JWT_SECRET,
+    {
+      expiresIn: '7d'
+    }
+  );
 
   res.json({
     message: "Login successful",
@@ -61,12 +67,5 @@ router.post("/login", async (req, res) => {
   });
 });
 
-router.post("/logout", auth, async (req, res) => {
-  const token = req.token;
-  await deleteSessionByToken(token);
-  res.json({
-    message: "Logged out successfully",
-  });
-});
 
 export default router;
