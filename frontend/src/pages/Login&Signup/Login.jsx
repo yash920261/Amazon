@@ -2,13 +2,13 @@ import { useState } from "react";
 
 import { Link, useNavigate } from "react-router";
 
-import { useAuth } from "../../context/AuthContext";
 
 import "./Auth.css";
 import API_URL from "../../utils/apiUrl";
+import { useDispatch } from "react-redux";
+import { login } from "../../features/auth/authSlice";
 
 function Login() {
-  const { login } = useAuth();
 
   const navigate = useNavigate();
 
@@ -20,6 +20,8 @@ function Login() {
 
   const [loading, setLoading] = useState(false);
 
+  let dispatch = useDispatch();
+
   async function handleSubmit(e) {
     e.preventDefault();
 
@@ -28,30 +30,7 @@ function Login() {
     setLoading(true);
 
     try {
-      const response = await fetch(
-        `${API_URL}/api/auth/login`,
-        {
-          method: "POST",
-
-          headers: {
-            "Content-Type": "application/json",
-          },
-
-          body: JSON.stringify({
-            email,
-            pass,
-          }),
-        }
-      );
-
-      const data = await response.json();
-
-      if (!response.ok) {
-        setError(data.message || "Unable to login");
-        return;
-      }
-
-      login(data.user, data.token);
+      dispatch(login({email, pass}));
 
       navigate("/");
     } catch (error) {

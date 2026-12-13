@@ -1,15 +1,14 @@
 import { useRef, useState } from "react";
-import { useAuth } from "../../context/AuthContext";
 import { useNavigate } from "react-router";
 import API_URL from "../../utils/apiUrl";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { addToCart } from "../../features/cart/cartSlice";
 
 function Product({ product }) {
   let [quantity, setQuantity] = useState(1);
   let [isAdded, setAdded] = useState(false);
   let navigate = useNavigate();
-  let {user} = useAuth();
+  let {user} = useSelector(state => state.auth);
   let timer = useRef(null);
   let dispatch = useDispatch();
 

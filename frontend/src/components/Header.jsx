@@ -2,18 +2,18 @@ import { Link, useNavigate } from "react-router";
 import "./Header.css";
 import { useState } from "react";
 import { useEffect } from "react";
-import { useAuth } from "../context/AuthContext";
 import { useSelector } from "react-redux";
 import { useDispatch } from "react-redux";
 import { fetchCartItems, emptyCart } from "../features/cart/cartSlice";
 import API_URL from "../utils/apiUrl";
+import { logout } from "../features/auth/authSlice";
 function Header() {
   let [search, setSearch] = useState("");
   let [suggestions, setSuggestions] = useState([]);
   let [showSugg, setShowSugg] = useState(false);
   let navigate = useNavigate();
   let dispatch = useDispatch();
-  let { user, logout } = useAuth();
+  let { user } = useSelector(state => state.auth);
 
   const cartItems = useSelector(
     (state) => state.cartItems.cartItems
@@ -115,7 +115,7 @@ function Header() {
             <div className="account-section">
               <span className="returns-text">Hello, {user.name}</span>
 
-              <button className="logout-button" onClick={logout}>
+              <button className="logout-button" onClick={() => dispatch(logout())}>
                 Sign Out
               </button>
             </div>
