@@ -2,8 +2,10 @@ import { useState, useEffect } from "react";
 import CartItem from "./CartItem";
 import apiHelper from "../../utils/api";
 import API_URL from "../../utils/apiUrl";
-function OrderSummary({ cartItems, fetchCartItems }) {
+import { useSelector } from "react-redux";
+function OrderSummary() {
   let [deliveryOptions, setDeliveryOptions] = useState([]);
+  let cartItems = useSelector(state=>state.cartItems.cartItems);
 
   useEffect(() => {
     fetch(`${API_URL}/api/delivery-options?expand=estimatedDeliveryTime`, {
@@ -22,7 +24,6 @@ function OrderSummary({ cartItems, fetchCartItems }) {
             <CartItem
               key={cartItem.productId}
               cartItem={cartItem}
-              fetchCartItems={fetchCartItems}
               deliveryOptions={deliveryOptions}
             />
           );

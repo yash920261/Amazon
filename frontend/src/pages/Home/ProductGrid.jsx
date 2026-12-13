@@ -1,11 +1,11 @@
 import Product from "./Product";
 
-function ProductGrid({fetchCartItems, products}) {
+function ProductGrid({products}) {
   return (
     <>
       {products.map((product) => {
         return (
-          <Product key={product.id} fetchCartItems={fetchCartItems} product={product}/>
+          <Product key={product.id}  product={product}/>
         );
       })}
     </>

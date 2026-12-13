@@ -1,8 +1,11 @@
 import dayjs from "dayjs";
 import apiHelper from "../../utils/api";
 import API_URL from "../../utils/apiUrl";
+import { useDispatch } from "react-redux";
+import { fetchCartItems } from "../../features/cart/cartSlice";
 
-function DeliveryOptions({deliveryOptions, product, cartItem, fetchCartItems}) {
+function DeliveryOptions({deliveryOptions, product, cartItem}) {
+  let dispatch = useDispatch();
   return (
     <div className="delivery-options">
       <div className="delivery-options-title">Choose a delivery option:</div>
@@ -16,7 +19,7 @@ function DeliveryOptions({deliveryOptions, product, cartItem, fetchCartItems}) {
               deliveryOptionId : deliveryOption.id
             })
           }).then(()=>{
-            fetchCartItems();
+            dispatch(fetchCartItems());
           });
 
         }

@@ -62,8 +62,8 @@ router.put('/:productId', auth, async (req, res)=>{
   const {productId} = req.params;
   const {quantity, deliveryOptionId} = req.body;
   const userId = req.userId;
-  const product = await updateCartItem(userId, productId, quantity, deliveryOptionId);
   
+  const product = await updateCartItem(userId, productId, quantity, deliveryOptionId);
   res.status(200).json({
     productId,
     quantity,

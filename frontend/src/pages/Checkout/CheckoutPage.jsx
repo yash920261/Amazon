@@ -4,8 +4,17 @@ import "./Checkout-header.css";
 import OrderSummary from "./OrderSummary";
 import PaymentSummary from "./PaymentSummary";
 import API_URL from "../../utils/apiUrl";
+import { useDispatch, useSelector } from "react-redux";
+import { useEffect } from "react";
+import { fetchCartItems } from "../../features/cart/cartSlice";
 
-function CheckoutPage({ cartItems, fetchCartItems }) {
+function CheckoutPage() {
+
+  let cartItems = useSelector(state=>state.cartItems.cartItems);
+  let dispatch = useDispatch();
+  useEffect(()=>{
+    dispatch(fetchCartItems());
+  },[dispatch]);
 
   let totalQuantity=0;
   cartItems.forEach((item)=>{
@@ -45,9 +54,9 @@ function CheckoutPage({ cartItems, fetchCartItems }) {
         <div className="page-title">Review your order</div>
 
         <div className="checkout-grid">
-          <OrderSummary cartItems={cartItems} fetchCartItems={fetchCartItems} fetc/>
+          <OrderSummary />
 
-          <PaymentSummary cartItems={cartItems} fetchCartItems={fetchCartItems} />
+          <PaymentSummary />
         </div>
       </div>
     </>

@@ -6,7 +6,7 @@ import { useSearchParams } from "react-router";
 import apiHelper from "../../utils/api";
 import API_URL from "../../utils/apiUrl";
 
-function HomePage({cartItems, fetchCartItems}) {
+function HomePage() {
   let [products, setProducts] = useState([]);
   let [searchParams] = useSearchParams();
   let search = searchParams.get('search');
@@ -32,11 +32,11 @@ function HomePage({cartItems, fetchCartItems}) {
 
   return (
     <>
-      {cartItems && <Header cartItems={cartItems}/>}
+      <Header/>
 
       <div className="main">
         <div className="products-grid">
-          <ProductGrid fetchCartItems={fetchCartItems} products={products}/>
+          <ProductGrid products={products}/>
         </div>
       </div>
     </>

@@ -1,15 +1,17 @@
 import { useRef, useState } from "react";
-import apiHelper from "../../utils/api";
 import { useAuth } from "../../context/AuthContext";
 import { useNavigate } from "react-router";
 import API_URL from "../../utils/apiUrl";
+import { useDispatch } from "react-redux";
+import { addToCart } from "../../features/cart/cartSlice";
 
-function Product({ product, fetchCartItems }) {
+function Product({ product }) {
   let [quantity, setQuantity] = useState(1);
   let [isAdded, setAdded] = useState(false);
   let navigate = useNavigate();
   let {user} = useAuth();
   let timer = useRef(null);
+  let dispatch = useDispatch();
 
   function handleQuantity(e){
     setQuantity(Number(e.target.value));
@@ -29,18 +31,8 @@ function Product({ product, fetchCartItems }) {
       navigate('/login');
       return;
     }
-    fetch(`${API_URL}/api/cart-items`,{
-      method: "POST",
-      headers: apiHelper(),
-      body: JSON.stringify({
-        productId,
-        quantity
-      })
-    }).then(res=>res.json())  
-    .then(()=>{
-      addedIconToggle();
-      fetchCartItems();
-    })
+    dispatch(addToCart({productId, quantity}));
+    addedIconToggle();
   }
 
   return (

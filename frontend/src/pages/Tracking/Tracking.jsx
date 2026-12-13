@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import dayjs from "dayjs";
 import apiHelper from "../../utils/api";
 import API_URL from "../../utils/apiUrl";
-function Tracking({ cartItems }) {
+function Tracking() {
   const params = useParams();
   const { orderId, productId } = params;
 
@@ -48,7 +48,7 @@ function Tracking({ cartItems }) {
   return (
     <>
       <title>Tracking</title>
-      <Header cartItems={cartItems} />
+      <Header/>
 
       <div className="tracking-main">
         <div className="order-tracking">

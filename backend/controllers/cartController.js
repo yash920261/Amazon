@@ -1,7 +1,7 @@
 import Cart from "../models/Cart.js";
 
 export async function getCartByUserId(userId) {
-  const result = await Cart.find({ userId: userId }).lean();
+  const result = await Cart.find({ userId: userId }).sort({createdAt : -1}).lean();
   return result;
 }
 

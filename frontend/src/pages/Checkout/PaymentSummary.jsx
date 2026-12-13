@@ -2,10 +2,14 @@ import { useNavigate } from "react-router";
 import { useEffect, useState } from "react";
 import apiHelper from "../../utils/api";
 import API_URL from "../../utils/apiUrl";
+import { useDispatch, useSelector } from "react-redux";
+import { fetchCartItems } from "../../features/cart/cartSlice";
 
-function PaymentSummary({ cartItems, fetchCartItems }) {
+function PaymentSummary() {
   let navigate = useNavigate();
+  let cartItems = useSelector(state => state.cartItems.cartItems);
   let [paymentSummary, setPaymentSummary] = useState([]);
+  let dispatch = useDispatch();
 
   useEffect(() => {
     fetch(`${API_URL}/api/payment-summary`, {
@@ -22,7 +26,7 @@ function PaymentSummary({ cartItems, fetchCartItems }) {
       method: "POST",
       headers: apiHelper()
     }).then(() => {
-      fetchCartItems();
+      dispatch(fetchCartItems());
       navigate("/orders");
     });
   }

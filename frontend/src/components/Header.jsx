@@ -3,13 +3,21 @@ import "./Header.css";
 import { useState } from "react";
 import { useEffect } from "react";
 import { useAuth } from "../context/AuthContext";
+import { useSelector } from "react-redux";
+import { useDispatch } from "react-redux";
+import { fetchCartItems, emptyCart } from "../features/cart/cartSlice";
 import API_URL from "../utils/apiUrl";
-function Header({ cartItems }) {
+function Header() {
   let [search, setSearch] = useState("");
   let [suggestions, setSuggestions] = useState([]);
   let [showSugg, setShowSugg] = useState(false);
   let navigate = useNavigate();
+  let dispatch = useDispatch();
   let { user, logout } = useAuth();
+
+  const cartItems = useSelector(
+    (state) => state.cartItems.cartItems
+  );
 
   useEffect(() => {
     if (!search) {
@@ -28,6 +36,13 @@ function Header({ cartItems }) {
       clearTimeout(timeoutId);
     };
   }, [search]);
+  useEffect(() => {
+    if (user) {
+      dispatch(fetchCartItems());
+    }else{
+      dispatch(emptyCart())
+    }
+  }, [user, dispatch]);
 
   function calcCartquantity() {
     let cartQuantity = 0;

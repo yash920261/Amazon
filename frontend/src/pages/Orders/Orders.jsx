@@ -5,9 +5,12 @@ import "./Orders.css";
 import { Link } from "react-router";
 import apiHelper from "../../utils/api";
 import API_URL from "../../utils/apiUrl";
+import { useDispatch } from "react-redux";
+import { fetchCartItems } from "../../features/cart/cartSlice";
 
-function Orders({ cartItems, fetchCartItems }) {
+function Orders() {
   let [orders, setOrders] = useState([]);
+  let dispatch = useDispatch();
 
   useEffect(() => {
     fetch(`${API_URL}/api/orders?expand=products`, {
@@ -22,7 +25,7 @@ function Orders({ cartItems, fetchCartItems }) {
   return (
     <>
       <title>Orders</title>
-      <Header cartItems={cartItems} />
+      <Header />
 
       <div className="order-main">
         <div className="page-title">Your Orders</div>
@@ -62,7 +65,7 @@ function Orders({ cartItems, fetchCartItems }) {
                           quantity: 1,
                         }),
                       }).then(() => {
-                        fetchCartItems();
+                        dispatch(fetchCartItems());
                       });
                     }
                     return (

@@ -1,39 +1,25 @@
 import { useState } from "react";
 import DeliveryOptions from "./DeliveryOptions";
+import {useDispatch} from "react-redux";
 import dayjs from "dayjs";
-import apiHelper from "../../utils/api";
 import API_URL from "../../utils/apiUrl";
+import { deleteItem, updateItem } from "../../features/cart/cartSlice";
 
-function CartItem({ cartItem, fetchCartItems, deliveryOptions }) {
+function CartItem({ cartItem, deliveryOptions }) {
   const { product } = cartItem;
   let [updQuantity, setUpdQuantity] = useState(cartItem.quantity);
   let [isUpdating, setUpdating] = useState(false);
+  let dispatch = useDispatch();
   let selectedDeliveryOption = deliveryOptions.find((deliveryOption) => {
     return deliveryOption.id === cartItem.deliveryOptionId;
   });
 
   function deleteCartItem() {
-    fetch(`${API_URL}/api/cart-items/${product.id}`, {
-      method: "DELETE",
-      headers: apiHelper(),
-      body: JSON.stringify({
-        productId: product.id,
-      }),
-    }).then(() => {
-      fetchCartItems();
-    });
+    dispatch(deleteItem({productId : product.id}));
   }
 
   function updateQuantity(){
-    fetch(`${API_URL}/api/cart-items/${product.id}`,{
-      method:"PUT",
-      headers:apiHelper(),
-      body: JSON.stringify({
-        quantity : Number(updQuantity)
-      })
-    }).then(()=>{
-      fetchCartItems();
-    });
+    dispatch(updateItem({productId: product.id, quantity : updQuantity}));
   }
 
   function handleUpdate() {
@@ -91,7 +77,6 @@ function CartItem({ cartItem, fetchCartItems, deliveryOptions }) {
           deliveryOptions={deliveryOptions}
           product={product}
           cartItem={cartItem}
-          fetchCartItems={fetchCartItems}
         />
       </div>
     </div>
