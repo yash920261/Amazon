@@ -3,31 +3,18 @@ import "./HomePage.css";
 import { useEffect, useState } from "react";
 import ProductGrid from "./ProductGrid";
 import { useSearchParams } from "react-router";
-import apiHelper from "../../utils/api";
-import API_URL from "../../utils/apiUrl";
+
+import { useDispatch, useSelector } from "react-redux";
+import { fetchProducts } from "../../features/products/productSlice";
 
 function HomePage() {
-  let [products, setProducts] = useState([]);
+  let products = useSelector(state => state.products.products);
+  let dispatch = useDispatch();
   let [searchParams] = useSearchParams();
   let search = searchParams.get('search');
   useEffect(()=>{
-    function fetchProducts(){
-      if(search){
-        fetch(`${API_URL}/api/products?search=${search}`, {
-          headers: apiHelper()
-        })
-        .then(res => res.json())
-        .then(res=> setProducts(res));
-      }else{
-        fetch(`${API_URL}/api/products`,{
-          headers: apiHelper()
-        })
-        .then(res => res.json())
-        .then(res=> setProducts(res));
-      }
-    }
-    fetchProducts();
-  }, [search]);
+    dispatch(fetchProducts({search}));
+  }, [search, dispatch]);
 
 
   return (
