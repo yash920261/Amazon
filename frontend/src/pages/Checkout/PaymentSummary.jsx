@@ -3,7 +3,6 @@ import { useEffect, useState } from "react";
 import apiHelper from "../../utils/api";
 import API_URL from "../../utils/apiUrl";
 import { useDispatch, useSelector } from "react-redux";
-import { fetchCartItems } from "../../features/cart/cartSlice";
 import { postOrder } from "../../features/orders/orderSlice";
 
 function PaymentSummary() {
