@@ -1,26 +1,19 @@
-import { Fragment, useEffect, useState } from "react";
+import { Fragment, useEffect } from "react";
 import dayjs from "dayjs";
 import Header from "../../components/Header";
 import "./Orders.css";
 import { Link } from "react-router";
-import apiHelper from "../../utils/api";
 import API_URL from "../../utils/apiUrl";
-import { useDispatch } from "react-redux";
-import { fetchCartItems } from "../../features/cart/cartSlice";
+import { useDispatch, useSelector } from "react-redux";
+import { addToCart } from "../../features/cart/cartSlice";
+import { fetchOrders } from "../../features/orders/orderSlice";
 
 function Orders() {
-  let [orders, setOrders] = useState([]);
+  let orders = useSelector(state => state.orders.orders);
   let dispatch = useDispatch();
-
   useEffect(() => {
-    fetch(`${API_URL}/api/orders?expand=products`, {
-      headers: apiHelper(),
-    })
-      .then((res) => res.json())
-      .then((res) => {
-        setOrders(res);
-      });
-  }, []);
+    dispatch(fetchOrders());
+  }, [orders, dispatch]);
 
   return (
     <>
@@ -57,16 +50,7 @@ function Orders() {
                     let { product } = orderedItems;
 
                     function buyAgain() {
-                      fetch(`${API_URL}/api/cart-items`, {
-                        method: "POST",
-                        headers: apiHelper(),
-                        body: JSON.stringify({
-                          productId: product.id,
-                          quantity: 1,
-                        }),
-                      }).then(() => {
-                        dispatch(fetchCartItems());
-                      });
+                      dispatch(addToCart({productId : product.id, quantity : 1}));
                     }
                     return (
                       <Fragment key={orderedItems.productId}>

@@ -1,25 +1,21 @@
 import { Link, useParams } from "react-router";
 import Header from "../../components/Header";
 import "./Tracking.css";
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import dayjs from "dayjs";
-import apiHelper from "../../utils/api";
 import API_URL from "../../utils/apiUrl";
+import { useDispatch, useSelector } from "react-redux";
+import { fetchOrderById } from "../../features/orders/orderSlice";
 function Tracking() {
   const params = useParams();
+  let dispatch = useDispatch();
   const { orderId, productId } = params;
 
-  let [order, setOrder] = useState(null);
+  let order = useSelector(state=> state.orders.selectedOrder);
 
   useEffect(() => {
-    fetch(`${API_URL}/api/orders/${orderId}?expand=products`, {
-      headers: apiHelper(),
-    })
-      .then((res) => res.json())
-      .then((res) => {
-        setOrder(res);
-      });
-  }, [orderId]);
+    dispatch(fetchOrderById({orderId}));
+  }, [orderId, dispatch]);
 
   if (!order) return null;
 
